@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Lenguas Extranjeras</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!--  APP CONTENIDO -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <i class="fas fa-graduation-cap"></i>
+        <h1>Panel de Administradores</h1>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span id="totalProfesores">0</span> Profesores
+        </div>
+        <div class="stat">
+          <span id="totalEstudiantes">0</span> Estudiantes
+        </div>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="profesores">
+        <i class="fas fa-chalkboard-teacher"></i> Tabla 1: Profesores
+      </button>
+      <button class="tab" data-tab="estudiantes">
+        <i class="fas fa-users"></i> Tabla 2: Estudiantes
+      </button>
+      <button class="tab" data-tab="cursos">
+        <i class="fas fa-chalkboard"></i> Tabla 3: Cursos
+      </button>
+    </nav>
+
+
+    <!-- CONTENIDO TABS -->
+    <main>
+      <!-- Tab Profesores -->
+      <div id="profesores" class="tab-content active">
+        <section class="form-section">
+          <h2><i class="fas fa-plus"></i> Nuevo Profesor</h2>
+          <form id="formProfesor">
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Nombre</label>
+                <input type="text" id="nombreProfesor" name="nombre" placeholder="Ej: Ana López" required>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Correo</label>
+                <input type="email" id="correoProfesor" name="correo" placeholder="correo@profesores.mx" required>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-lock"></i> Contraseña</label>
+                <input type="password" id="contraseñaProfesor" name="contraseña" placeholder="********" required>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-book"></i> Especialidad</label>
+                <input type="text" id="especialidadProfesor" name="especialidad" placeholder="A1, A2,...,B1 ">
+              </div>
+            </div>
+            <button type="submit"><i class="fas fa-save"></i> Agregar Profesor</button>
+          </form>
+
+        <section class="list-section">
+          <h2><i class="fas fa-list"></i> Lista de Profesores</h2>
+          <div id="listaProfesores" class="loading">
+            <i class="fas fa-spinner fa-spin"></i> Cargando profesores...
+          </div>
+        </section>
+      </div>
+
+
+      <!-- Tab Estudiantes -->
+      <div id="estudiantes" class="tab-content">
+        <section class="form-section">
+          <h2><i class="fas fa-user-plus"></i> Nuevo Estudiante</h2>
+          <form id="formEstudiante">
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Nombre</label>
+                <input type="text" id="nombreEstudiante" name="nombre" placeholder="Ej: María García" required>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Correo</label>
+                <input type="email" id="correoEstudiante" name="correo" placeholder="correo@alumnos.mx" required>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-lock"></i> Contraseña</label>
+                <input type="password" id="contraseñaEstudiante" name="contraseña" placeholder="********" required>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-id-card"></i> Matrícula</label>
+                <input type="text" id="matriculaEstudiante" name="matricula" placeholder="Ej: A12345" required>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-language"></i> Nivel de Inglés</label>
+                <input type="text" id="nivelInglesEstudiante" name="nivel_ingles" placeholder="Ej: A1, A2,...,B1">
+              </div>
+            </div>
+            <button type="submit"><i class="fas fa-save"></i> Agregar Estudiante</button>
+          </form>
+
+          <section class="list-section">
+            <h2><i class="fas fa-list"></i> Lista de Estudiantes</h2>
+            <div id="listaEstudiantes" class="loading">
+              <i class="fas fa-spinner fa-spin"></i> Cargando estudiantes...
+            </div>
+          </section>
+        </section>
+      </div>
+
+      <!-- Tab Cursos -->
+      <div id="cursos" class="tab-content">
+        <section class="form-section">
+          <h2><i class="fas fa-chalkboard"></i> Nuevo Curso</h2>
+          <form id="formCurso">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre del curso</label>
+                <input type="text" id="nombreCurso" required>
+              </div>
+              <div class="form-group">
+                <label>Descripción</label>
+                <input type="text" id="descripcionCurso">
+              </div>
+              <div class="form-group">
+                <label>Nivel</label>
+                <input type="text" id="nivelCurso">
+              </div>
+              <div class="form-group">
+                <label>Profesor</label>
+                <select id="cursoProfesorSelect"></select>
+              </div>
+            </div>
+            <button type="submit"><i class="fas fa-save"></i> Agregar Curso</button>
+          </form>
+
+          <section class="list-section">
+            <h2><i class="fas fa-list"></i> Lista de Cursos</h2>
+            <div id="listaCursos" class="loading">
+              <i class="fas fa-spinner fa-spin"></i> Cargando cursos...
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <div id="modalEditar" style="display: none;">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2><i class="fas fa-edit"></i> Editar Estudiante</h2>
+        <button type="button" class="modal-close" onclick="cerrarModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form id="formEditarEstudiante">
+        <input type="hidden" id="editarId" name="id_alumno">
+        
+        <div class="modal-body">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Nombre</label>
+            <input type="text" id="editarNombre" name="nombre" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Correo</label>
+            <input type="email" id="editarCorreo" name="correo" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Contraseña</label>
+            <input type="password" id="editarContraseña" name="contraseña" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-id-card"></i> Matrícula</label>
+            <input type="text" id="editarMatricula" name="matricula" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-language"></i> Nivel de Inglés</label>
+            <input type="text" id="editarNivelIngles" name="nivel_ingles">
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-save">
+            <i class="fas fa-save"></i> Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PROFESOR -->
+  <div id="modalEditarProfesor" style="display: none;">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2><i class="fas fa-edit"></i> Editar Profesor</h2>
+        <button type="button" class="modal-close" onclick="cerrarModalProfesor()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form id="formEditarProfesor">
+        <input type="hidden" id="editarIdProfesor" name="id_profesor">
+        
+        <div class="modal-body">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Nombre</label>
+            <input type="text" id="editarNombreProfesor" name="nombre" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Correo</label>
+            <input type="email" id="editarCorreoProfesor" name="correo" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Contraseña</label>
+            <input type="password" id="editarContraseñaProfesor" name="contraseña" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-book"></i> Especialidad</label>
+            <input type="text" id="editarEspecialidadProfesor" name="especialidad">
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="cerrarModalProfesor()">Cancelar</button>
+          <button type="submit" class="btn-save">
+            <i class="fas fa-save"></i> Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/educacionApp.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
